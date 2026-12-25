@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.gif binary
+*.npy binary
+*.npz binary
+*.onnx binary
+*.ttf binary

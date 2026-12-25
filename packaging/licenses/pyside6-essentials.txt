@@ -1,0 +1,12 @@
+PySide6, with the Qt libraries in it, is part of Qt for Python, copyright The Qt Company Ltd. and other contributors. Sky uses it under the GNU
+Lesser General Public License, version 3. The full text is in LGPL-3.0.txt, together with GPL-3.0.txt, which it
+builds on.
+
+The files are unchanged, apart from the parts of the wheel that were left out. You may replace them with your own
+build of the same version: they are ordinary DLL, .pyd and .py files in runtime\packages\PySide6.
+
+Source code, from the people who made it:
+    https://download.qt.io/official_releases/QtForPython/pyside6/
+    https://download.qt.io/official_releases/qt/6.12/6.12.1/
+
+Qt itself contains code from others, all listed at https://doc.qt.io/qt-6/licenses-used-in-qt.html
