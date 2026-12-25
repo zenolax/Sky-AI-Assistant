@@ -5,8 +5,6 @@ say or type what you want, and it gets it done.
 
 ![Somebody says "Sky, dark mode, and put Notes on the left", and a moment later that's how it is. Then they ask for a pizza timer.](docs/sky.gif)
 
-*Drawn, but that's the real bar.*
-
 Free and open source, for 64-bit Windows 10 and 11. Inspired by OpenAI's Skydive. Not affiliated with OpenAI, nor with its Sky for Mac.
 
 ## What it can do
