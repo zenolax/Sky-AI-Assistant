@@ -1,0 +1,40 @@
+[project]
+name = "sky"
+description = "A glowing ball at the top of your screen that uses your PC for you"
+readme = "README.md"
+license = "MIT AND Apache-2.0 AND OFL-1.1"       # Sky itself, then the voices and the model that knows its name, and the font
+license-files = ["LICENSE", "THIRD_PARTY.md", "sky/voice/name/LICENSE.txt", "sky/voice/people/LICENSE.txt", "sky/face/fonts/OFL.txt"]
+requires-python = ">=3.12,<3.14"
+dynamic = ["version"]
+dependencies = [
+    "PySide6-Essentials>=6.8",
+    "certifi",
+    "comtypes>=1.4.8; sys_platform == 'win32'",
+    "faster-whisper>=1.2,<2",
+    "httpx>=0.27",
+    "mss>=10; sys_platform == 'win32'",
+    "numpy>=2.1,<2.2",
+    "pillow>=11",
+    "ptts>=0.10,<0.11",
+    "sounddevice>=0.5.1",
+]
+
+[project.gui-scripts]
+sky = "sky.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "sky/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sky"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["win"]     # those need Windows, or Wine; run them one by one with python

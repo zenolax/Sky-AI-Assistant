@@ -1,0 +1,39 @@
+name: Something doesn't work
+description: Sky did the wrong thing, or nothing at all
+labels: [bug]
+body:
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What did you ask for?
+      description: Your words, as you said or typed them. Change names if they are nobody's business.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did Sky do instead?
+      description: What the bar said helps a lot. A picture or a film, too.
+    validations:
+      required: true
+  - type: dropdown
+    id: brain
+    attributes:
+      label: Which brain?
+      options: [Claude, API key, This PC, No idea]
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What does the check-up say?
+      description: Settings, Check-up, Run check-up, Copy. If the settings don't open, run `.\Sky.exe --check` in Sky's folder, wait two minutes, and paste what is in `data\check.txt`.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: The end of data\log.txt
+      description: It holds what Sky did and how long that took, not what you typed or what was on your screen. Have a look before you paste it anyway.
+      render: text

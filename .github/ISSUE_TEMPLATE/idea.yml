@@ -1,0 +1,17 @@
+name: An idea
+description: Something Sky should be able to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would you say to it?
+      placeholder: Sky, …
+    validations:
+      required: true
+  - type: textarea
+    id: then
+    attributes:
+      label: And what should happen then?
+    validations:
+      required: true

@@ -1,0 +1,47 @@
+# Push a tag like v1.2.0 and this builds the download from it, proves where it came from, and puts it into a draft on the
+# Releases page. A person looks at it and publishes it. See docs/RELEASING.md.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:          # by hand, for a tag that's already there
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write         # the draft
+      id-token: write         # and the proof
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          enable-cache: false
+      - name: The tag says what the program says
+        run: grep -qxF "__version__ = \"${GITHUB_REF_NAME#v}\"" sky/__init__.py
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0 libdbus-1-3 libfontconfig1 gcc-mingw-w64-x86-64
+      - run: uv run pytest -q
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - run: uv run packaging/build.py
+      - uses: actions/attest@v4
+        if: ${{ !github.event.repository.private }}      # GitHub only does this for public ones, unless a company pays for it
+        with:
+          subject-path: dist/*.zip
+      - name: A draft, for a person to publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v version="$version" '/^## /{on = ($2 == version); next} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          test -s "$RUNNER_TEMP/notes.md"
+          [ "$PRIVATE" = true ] || printf '\nBuilt here, from this source. To make sure of that: `gh attestation verify Sky-%s-windows.zip --repo %s`\n' "$version" "$GITHUB_REPOSITORY" >> "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" dist/*.zip --draft --verify-tag --title "Sky $version" --notes-file "$RUNNER_TEMP/notes.md"
